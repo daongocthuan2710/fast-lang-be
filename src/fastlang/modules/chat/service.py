@@ -135,7 +135,7 @@ async def stream_reply(
     status = MessageStatus.STOPPED  # unless we get to the end below
     error: Literal["chat_timeout", "chat_refused", "chat_failed"] | None = None
     saved: Message | None = None
-    deadline = asyncio.get_running_loop().time() + settings.llm_timeout.total_seconds()
+    deadline = asyncio.get_running_loop().time() + settings.llm_timeout_seconds
     try:
         events = llm.stream(
             system=SYSTEM_PROMPT,

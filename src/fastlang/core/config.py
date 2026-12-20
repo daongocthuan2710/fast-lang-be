@@ -32,7 +32,7 @@ class Settings(BaseSettings):
     anthropic_api_key: str = ""
     llm_model: str = "claude-opus-5-5"  # add its price to integrations/llm/tokens.py
     llm_max_output_tokens: int = 4000  # the model's thinking counts too
-    llm_timeout: timedelta = timedelta(seconds=90)  # for a whole answer
+    llm_timeout_seconds: float = 90  # for a whole answer
 
     chat_daily_messages: int = 30
     # What is sent back to the model: at most this many messages and, roughly, tokens.

@@ -19,7 +19,7 @@ class AnthropicLlm:
     def __init__(self, settings: Settings) -> None:
         self.model = settings.llm_model
         self._client = anthropic.AsyncAnthropic(
-            api_key=settings.anthropic_api_key, timeout=settings.llm_timeout.total_seconds()
+            api_key=settings.anthropic_api_key, timeout=settings.llm_timeout_seconds
         )
 
     async def stream(

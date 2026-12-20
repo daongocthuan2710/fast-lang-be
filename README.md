@@ -77,7 +77,7 @@ Put a key in `.env` and restart to use Claude. Production refuses to start witho
 | --- | --- | --- |
 | `LLM_MODEL` | `claude-opus-5-5` | Prices are in `integrations/llm/tokens.py` |
 | `LLM_MAX_OUTPUT_TOKENS` | 4000 | Longest answer, thinking included |
-| `LLM_TIMEOUT` | 90 | Seconds for a whole answer |
+| `LLM_TIMEOUT_SECONDS` | 90 | For a whole answer |
 | `CHAT_DAILY_MESSAGES` | 30 | Per user. Resets at midnight in Vietnam |
 | `CHAT_HISTORY_MESSAGES`, `CHAT_HISTORY_TOKENS` | 30, 8000 | How much of the chat is sent back |
 

@@ -1,5 +1,4 @@
 import asyncio
-from datetime import timedelta
 
 import httpx
 import uvicorn
@@ -43,7 +42,7 @@ async def test_refusal_is_reported(ann, use_llm):
 
 
 async def test_slow_answer_times_out_and_stops_the_provider(ann, use_llm, settings):
-    settings.llm_timeout = timedelta(milliseconds=50)
+    settings.llm_timeout_seconds = 0.05
     llm = use_llm(Started(5), forever)
     name, data = (await ann.ask(await ann.new()))[-1]
     assert (name, data["code"]) == ("error", "chat_timeout")
