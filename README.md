@@ -58,7 +58,7 @@ All need the access token.
 
 | Endpoint | Does |
 | --- | --- |
-| `GET /conversations` | The user's conversations, last used first |
+| `GET /conversations` | The user's conversations that have messages, last used first |
 | `POST /conversations` | Starts one. It gets its title from its first message |
 | `GET /conversations/{id}` | The conversation with its messages |
 | `DELETE /conversations/{id}` | Deletes it and its messages |

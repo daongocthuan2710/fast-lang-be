@@ -12,9 +12,10 @@ from fastlang.modules.chat.models import Conversation, Message
 async def conversations_of(
     db: AsyncSession, user_id: uuid.UUID, limit: int
 ) -> Sequence[Conversation]:
+    """Leaves out those whose first message was never sent."""
     rows = await db.scalars(
         select(Conversation)
-        .where(Conversation.user_id == user_id)
+        .where(Conversation.user_id == user_id, Conversation.title.is_not(None))
         .order_by(Conversation.updated_at.desc())
         .limit(limit)
     )

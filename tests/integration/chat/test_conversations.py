@@ -8,7 +8,7 @@ from tests.integration.conftest import API
 
 async def test_conversation_is_named_saved_and_listed(ann, use_llm):
     use_llm()
-    first, second = await ann.new(), await ann.new()
+    first, second, _unused = await ann.new(), await ann.new(), await ann.new()
     await ann.ask(first, "Task 1 là gì?")
     await ann.ask(second, "Task 2 là gì?")
     await ann.ask(first, "Còn gì nữa?")
