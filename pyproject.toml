@@ -14,6 +14,7 @@ dependencies = [
     "argon2-cffi>=23.1",
     "pyjwt[crypto]>=2.10",
     "httpx>=0.28",
+    "anthropic>=2.23",
 ]
 
 [project.optional-dependencies]
@@ -25,6 +26,9 @@ build-backend = "setuptools.build_meta"
 
 [tool.setuptools.packages.find]
 where = ["src"]
+
+[tool.setuptools.package-data]
+fastlang = ["modules/chat/*.md"]
 
 [tool.pytest.ini_options]
 asyncio_mode = "auto"
@@ -76,8 +80,6 @@ modules = [
     "fastlang.modules.coach",
 ]
 ignored_imports = ["fastlang.modules.** -> fastlang.modules.*.public"]
-# No module uses another one yet, and by default an ignore that matches nothing is an error.
-unmatched_ignored_imports_alerting = "none"
 
 [[tool.importlinter.contracts]]
 name = "layers inside a module"

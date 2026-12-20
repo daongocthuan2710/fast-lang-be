@@ -11,6 +11,8 @@ from redis.asyncio import Redis
 from fastlang.core.config import Settings, get_settings
 from fastlang.core.db import create_engine, create_sessionmaker
 from fastlang.core.errors import AppError
+from fastlang.integrations.llm.anthropic import AnthropicLlm
+from fastlang.integrations.llm.fake import FakeLlm
 from fastlang.integrations.mail.console import ConsoleMailer
 from fastlang.integrations.mail.smtp import SmtpMailer
 from fastlang.modules.auth.google import GoogleClient
@@ -67,9 +69,12 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
     app.state.mailer = SmtpMailer(settings) if settings.smtp_host else ConsoleMailer()
     app.state.limiter = LoginLimiter(redis, settings)
     app.state.google = GoogleClient(settings, http)
+    llm = AnthropicLlm(settings) if settings.anthropic_api_key else FakeLlm()
+    app.state.llm = llm
     try:
         yield
     finally:
+        await llm.aclose()
         await http.aclose()
         await redis.aclose()
         await engine.dispose()

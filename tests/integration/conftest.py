@@ -12,6 +12,7 @@ from sqlalchemy.engine import make_url
 
 from fastlang.core.config import Settings
 from fastlang.core.db import Base
+from fastlang.integrations.llm.fake import FakeLlm
 from fastlang.main import create_app
 from tests.integration.auth.fake_google import CLIENT_ID
 
@@ -47,6 +48,7 @@ def settings() -> Settings:
         google_client_id=CLIENT_ID,
         google_client_secret="google-secret",
         smtp_host="unused.example.com",
+        anthropic_api_key="unused",
     )
 
 
@@ -72,6 +74,7 @@ async def app(schema, settings):
             await db.execute(text(f"TRUNCATE {tables}"))
             await db.commit()
         app.state.mailer = FakeMailer()
+        app.state.llm = FakeLlm(delay=0)  # no test may reach a real provider
         yield app
     redis = Redis.from_url(REDIS_URL)
     keys = [key async for key in redis.scan_iter(f"{settings.redis_prefix}:*")]
