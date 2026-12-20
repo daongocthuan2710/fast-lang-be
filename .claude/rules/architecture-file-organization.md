@@ -26,7 +26,7 @@ module that is not built yet has only `router.py` and `public.py`.
 
 A technical helper that only one module uses may have its own flat file in that module. `auth` has
 three: `security.py` (hashing and JWTs), `google.py` (Google sign-in) and `login_limiter.py` (the
-failed sign-in counter in Redis).
+failed sign-in counter in Redis). `chat` has `prompts.py`, next to the prompt files it loads.
 
 ## Choosing between two places
 

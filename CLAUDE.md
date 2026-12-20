@@ -6,7 +6,8 @@ app, one PostgreSQL database, and Redis. Keep it easy to understand and to run b
 ## Stack
 
 Python 3.12+, FastAPI, Pydantic v2, SQLAlchemy 2 (async) with asyncpg, Alembic, Redis. Dramatiq
-arrives in R3. Only `auth` is built. The other modules are empty routers waiting for their release.
+arrives in R3. `auth`, `chat` and `usage` (daily limits) are built. The other modules are empty
+routers waiting for their release.
 
 ## Commands
 
@@ -47,6 +48,8 @@ tests/unit/<module>/    tests/integration/<module>/
   them as a side effect of other work.
 - Never log passwords, tokens or secrets. The one exception is `ConsoleMailer`, which prints reset
   links in development.
+- Call a model only through `integrations/llm`. Tests and development without a key use `FakeLlm`.
+- Never edit a chat prompt version that has been used: add the next one. See `chat/prompts.py`.
 - When `lint-imports` fails, move the code. Do not loosen the contract.
 
 ## Details

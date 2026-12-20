@@ -4,7 +4,8 @@ from alembic import context
 from sqlalchemy.ext.asyncio import create_async_engine
 
 # Import every module that has tables, or Alembic will think they were dropped.
-import fastlang.modules.auth.models  # noqa: F401
+import fastlang.modules.auth.models
+import fastlang.modules.chat.models  # noqa: F401
 from fastlang.core.db import Base
 
 
