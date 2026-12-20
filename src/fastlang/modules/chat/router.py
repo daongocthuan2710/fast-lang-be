@@ -78,6 +78,7 @@ async def delete_conversation(
 
 @router.post(
     "/conversations/{conversation_id}/messages",
+    status_code=200,  # FastAPI cannot work it out from EventStream
     response_class=EventStream,
     responses={200: {"content": {"text/event-stream": {"schema": {"type": "string"}}}}},
 )
