@@ -1,0 +1,102 @@
+[project]
+name = "fast-lang-api"
+version = "0.1.0"
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi>=0.115",
+    "uvicorn[standard]>=0.30",
+    "sqlalchemy[asyncio]>=2.0.36",
+    "asyncpg>=0.30",
+    "alembic>=1.14",
+    "redis>=5.2",
+    "pydantic-settings>=2.6",
+    "email-validator>=2.2",
+    "argon2-cffi>=23.1",
+    "pyjwt[crypto]>=2.10",
+    "httpx>=0.28",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.3", "pytest-asyncio>=0.25", "ruff>=0.8", "import-linter>=2.18", "pyright>=1.1.390"]
+
+[build-system]
+requires = ["setuptools>=75"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "ASYNC"]
+
+[tool.ruff.lint.flake8-bugbear]
+extend-immutable-calls = ["fastapi.Depends", "fastapi.Cookie"]
+
+[tool.pyright]
+include = ["src"]
+pythonVersion = "3.12"
+venvPath = "."
+venv = ".venv"
+
+# The rules behind these contracts are explained in .claude/rules/architecture.md.
+[tool.importlinter]
+root_package = "fastlang"
+include_external_packages = true
+
+[[tool.importlinter.contracts]]
+name = "core and integrations do not know about modules or entry points"
+type = "forbidden"
+source_modules = ["fastlang.core", "fastlang.integrations"]
+forbidden_modules = ["fastlang.modules", "fastlang.main", "fastlang.worker"]
+
+[[tool.importlinter.contracts]]
+name = "core does not know about integrations"
+type = "forbidden"
+source_modules = ["fastlang.core"]
+forbidden_modules = ["fastlang.integrations"]
+
+[[tool.importlinter.contracts]]
+name = "modules reach each other only through public.py"
+type = "independence"
+modules = [
+    "fastlang.modules.auth",
+    "fastlang.modules.usage",
+    "fastlang.modules.chat",
+    "fastlang.modules.writing",
+    "fastlang.modules.mistakes",
+    "fastlang.modules.knowledge",
+    "fastlang.modules.coach",
+]
+ignored_imports = ["fastlang.modules.** -> fastlang.modules.*.public"]
+# No module uses another one yet, and by default an ignore that matches nothing is an error.
+unmatched_ignored_imports_alerting = "none"
+
+[[tool.importlinter.contracts]]
+name = "layers inside a module"
+type = "layers"
+containers = [
+    "fastlang.modules.auth",
+    "fastlang.modules.usage",
+    "fastlang.modules.chat",
+    "fastlang.modules.writing",
+    "fastlang.modules.mistakes",
+    "fastlang.modules.knowledge",
+    "fastlang.modules.coach",
+]
+layers = ["(router)", "(dependencies)", "(service)", "(repository)", "(models)", "(domain)"]
+exhaustive = false
+
+[[tool.importlinter.contracts]]
+name = "domain.py is pure"
+type = "forbidden"
+source_modules = ["fastlang.modules.*.domain"]
+forbidden_modules = ["fastapi", "sqlalchemy", "redis", "httpx"]
+allow_indirect_imports = true

@@ -1,0 +1,18 @@
+# Local development only. Mailpit catches reset emails: http://localhost:8025
+services:
+  postgres:
+    image: postgres:17
+    environment:
+      POSTGRES_USER: fastlang
+      POSTGRES_PASSWORD: fastlang
+      POSTGRES_DB: fastlang
+    ports: ["127.0.0.1:5433:5432"]
+    volumes: ["pgdata:/var/lib/postgresql/data"]
+  redis:
+    image: redis:7
+    ports: ["127.0.0.1:6379:6379"]
+  mailpit:
+    image: axllent/mailpit
+    ports: ["127.0.0.1:1025:1025", "127.0.0.1:8025:8025"]
+volumes:
+  pgdata:
